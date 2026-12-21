@@ -1,0 +1,20 @@
+//Problem: 1929. Richest Customer Wealth
+//Approach: Nested loops, sum, max wealth out of all customers
+//Time: O(n^2) | Space: O(1)
+class Solution {
+    public int maximumWealth(int[][] accounts) {
+        int maxWealth=0;
+        int n1=accounts.length;
+        int n2=accounts[0].length;
+        for(int i=0;i<n1;i++)
+        {
+            int sum=0;
+            for(int j=0;j<n2;j++)
+            {
+                sum+=accounts[i][j];
+            }
+            maxWealth=Math.max(sum,maxWealth);
+        }
+        return maxWealth;
+    }
+}
