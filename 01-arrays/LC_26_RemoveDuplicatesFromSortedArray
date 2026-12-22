@@ -1,0 +1,29 @@
+//Problem: 26. Remove Duplicates from Sorted Array
+//Approach: Slow pointer, Fast pointer
+//Time: O(n) | Space: O(1)
+class Solution {
+    public int removeDuplicates(int[] nums) {
+       int i=0;
+
+       for(int j=1;j<nums.length;j++)
+       {
+        // if nums[i]==nums[j], move j forward, i stays in place
+        //if nums[i]!=nums[j], move  i  forward, and store nums[j] in nums[i]
+        if(nums[i]!=nums[j]) 
+        {
+            i++;
+            nums[i]=nums[j];
+        }
+       }
+       return i+1;
+       /*Ex1: nums[1,1,2]
+       Step 1: i=0, j=1
+       nums[0]=1, nums[1]=1
+       nums[i]==nums[j], so only j++; nums=[1,1,2]
+       Step 2: i=0;j=2
+       nums[0]=1, nums[2]=2
+       nums[i]!=nums[j], so i++ (i=1), nums[i]=nums[j]; nums=[1,2,2]
+       reached end so  return i+1; which is 2 elements present in array.*/
+
+    }
+}
